@@ -1,0 +1,221 @@
+.rse-root {
+  --rse-select-arrow: url("data:image/svg+xml,%3csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M4 6L8 10L12 6' stroke='%2364758b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #d8dee9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+  color: #111827;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.rse-root *,
+.rse-root *::before,
+.rse-root *::after {
+  box-sizing: inherit;
+}
+
+.rse-root--dark {
+  --rse-select-arrow: url("data:image/svg+xml,%3csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M4 6L8 10L12 6' stroke='%2394a3b8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+  border-color: #273449;
+  background: #111827;
+  color: #e5e7eb;
+}
+
+.rse-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.rse-root--dark .rse-toolbar {
+  border-bottom-color: #273449;
+  background: #172033;
+}
+
+.rse-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.rse-root--dark .rse-control {
+  color: #cbd5e1;
+}
+
+.rse-control select {
+  min-width: 154px;
+  height: 34px;
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background-color: #ffffff;
+  background-image: var(--rse-select-arrow);
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  color: #111827;
+  padding: 0 40px 0 12px;
+  font: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 34px;
+  outline: none;
+}
+
+.rse-root--dark .rse-control select {
+  border-color: #334155;
+  background-color: #111827;
+  color: #e5e7eb;
+}
+
+.rse-control select:hover {
+  border-color: #94a3b8;
+  background-color: #f8fafc;
+}
+
+.rse-root--dark .rse-control select:hover {
+  border-color: #475569;
+  background-color: #172033;
+}
+
+.rse-control select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+.rse-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  border: 1px solid #bfd0df;
+  border-radius: 7px;
+  background: #eef4f8;
+  color: #1f3148;
+  padding: 0 14px;
+  font: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.rse-button:hover {
+  border-color: #9db2c8;
+  background: #e4edf5;
+  color: #0f172a;
+}
+
+.rse-button:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.32);
+  outline-offset: 2px;
+}
+
+.rse-root--dark .rse-button {
+  border-color: #2a4639;
+  background: #14251e;
+  color: #e5f2eb;
+}
+
+.rse-root--dark .rse-button:hover {
+  border-color: #284438;
+  background: #101916;
+  color: #eef8f2;
+}
+
+.rse-button-icon,
+.rse-button-icon svg {
+  flex: 0 0 auto;
+}
+
+.rse-button-icon svg {
+  display: block;
+  stroke-width: 2;
+}
+
+.rse-toolbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rse-toolbar-status {
+  margin-left: auto;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.rse-root--dark .rse-toolbar-status {
+  color: #94a3b8;
+}
+
+.rse-editor-shell {
+  background: inherit;
+}
+
+.rse-editor-host .cm-editor {
+  outline: none;
+  font-size: 14px;
+}
+
+.rse-editor-host .cm-focused {
+  outline: none;
+}
+
+.rse-editor-host .cm-content {
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    Menlo,
+    monospace;
+}
+
+.cm-sql-custom-keyword {
+  color: #7c3aed;
+  font-weight: 600;
+}
+
+.cm-sql-field-highlight {
+  border-radius: 4px;
+  background: rgba(234, 179, 8, 0.28);
+}
+
+.rse-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.rse-root--dark .rse-statusbar {
+  border-top-color: #273449;
+  background: #172033;
+  color: #94a3b8;
+}

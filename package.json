@@ -1,0 +1,21 @@
+{
+  "name": "sql-editor-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://wanglufei-567.github.io/SQLEditor/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wanglufei-567/SQLEditor.git"
+  },
+  "scripts": {
+    "dev": "pnpm --filter playground dev",
+    "build": "pnpm --filter react-sql-editor build",
+    "build:demo": "pnpm --filter playground build",
+    "test": "pnpm --filter react-sql-editor test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "clean": "pnpm -r --if-present clean"
+  },
+  "packageManager": "pnpm@8.6.1"
+}

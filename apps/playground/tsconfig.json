@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "paths": {
+      "react-sql-editor": ["../../packages/react-sql-editor/src/index.ts"],
+      "react-sql-editor/style.css": ["../../packages/react-sql-editor/src/styles.css"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}
