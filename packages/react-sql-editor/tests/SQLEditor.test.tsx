@@ -71,6 +71,27 @@ describe('SQLEditor', () => {
     }, { timeout: 5000 });
   });
 
+  it('shows multiple default diagnostics for multiple misspelled SQL keywords', async () => {
+    render(
+      <SQLEditor
+        defaultValue={[
+          'selecst id,',
+          'name,',
+          'revenue',
+          'FROM',
+          '  users whaere status = "active"',
+          'ORDER BY',
+          '  revenue DESC;',
+        ].join('\n')}
+        dialect="mysql"
+      />,
+    );
+
+    await waitFor(() => {
+      expect(screen.getAllByText('2 errors').length).toBeGreaterThan(0);
+    }, { timeout: 5000 });
+  });
+
   it('updates the error status when a controlled value becomes invalid', async () => {
     const { rerender } = render(
       <SQLEditor value="select id from users where status = 1" onChange={() => undefined} dialect="mysql" />,

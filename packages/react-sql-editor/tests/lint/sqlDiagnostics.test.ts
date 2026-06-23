@@ -46,15 +46,39 @@ describe('collectSqlDiagnostics', () => {
     },
   );
 
-  it('uses parser syntax diagnostics by default without keyword spelling diagnostics', async () => {
-    const issues = await lintSql('selehct id from users;', 'mysql');
+  it('can disable keyword spelling diagnostics', async () => {
+    const issues = await lintSql('selehct id from users;', 'mysql', {
+      keywordSpelling: false,
+    });
 
     expect(issues.length).toBeGreaterThan(0);
     expect(issues.some((issue) => issue.ruleId === 'syntax/antlr')).toBe(true);
     expect(issues.some((issue) => issue.ruleId === 'keyword-spelling')).toBe(false);
   });
 
-  it('exposes keyword spelling diagnostics only when enabled', async () => {
+  it('reports multiple misspelled SQL keywords by default', async () => {
+    const source = [
+      'selecst id,',
+      'name,',
+      'revenue',
+      'FROM',
+      '  users whaere status = "active"',
+      'ORDER BY',
+      '  revenue DESC;',
+    ].join('\n');
+
+    const issues = await lintSql(source, 'mysql');
+    const ranges = issues.map((issue) => source
+      .split('\n')
+      .slice(issue.startLine - 1, issue.endLine)
+      .join('\n')
+      .slice(issue.startColumn - 1, issue.endColumn - 1));
+
+    expect(ranges).toContain('selecst');
+    expect(ranges).toContain('whaere');
+  });
+
+  it('keeps the explicit keyword spelling option compatible', async () => {
     const issues = await lintSql('selehct id from users;', 'mysql', {
       keywordSpelling: true,
     });

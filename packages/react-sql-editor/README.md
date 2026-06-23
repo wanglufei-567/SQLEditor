@@ -112,9 +112,9 @@ const formatted = formatSql('select * from users', {
   keywordCase: 'upper',
 });
 
-const issues = await lintSql('select id from', 'mysql');
-const enhancedIssues = await lintSql('selehct id from users', 'mysql', {
-  keywordSpelling: true,
+const issues = await lintSql('selecst id from users whaere status = 1', 'mysql');
+const parserOnlyIssues = await lintSql('selehct id from users', 'mysql', {
+  keywordSpelling: false,
 });
 const linter = createSqlLinter({ dialect: 'mysql' });
 const keywordHighlight = createKeywordHighlightExtension({ keywords: ['revenue'] });
@@ -128,12 +128,12 @@ const fieldHighlight = createFieldHighlightExtension({ fields: ['user_id'] });
 当前 lint pipeline 分为三层：
 
 - Parser registry：按 dialect 懒加载 `mysql`、`postgresql`、`hive`、`spark`、`trino`、`generic` 对应的 **dt-sql-parser** parser
-- Rule pipeline：默认把 **ANTLR4** 语法错误转换成结构化 `SqlLintIssue`，关键字拼写规则是显式可选增强
+- Rule pipeline：默认把 **ANTLR4** 语法错误和关键字拼写错误转换成结构化 `SqlLintIssue`
 - CodeMirror adapter：把 `SqlLintIssue` 转换成 **CodeMirror lint** `Diagnostic`
 
 `lintSql()` 异步返回结构化 lint 结果，包含 `source`、`ruleId`、`dialect`、位置和严重级别；`collectSqlDiagnostics()` 面向 **CodeMirror** 使用
 
-默认 lint 只展示 **dt-sql-parser** 的 parser 语法诊断；如果业务需要更主动的拼写提示，可以传入 `{ keywordSpelling: true }`，但它不是 grammar source of truth
+默认 lint 会同时展示 **dt-sql-parser** 的 parser 语法诊断和关键字拼写增强诊断，避免同一条语句中 parser 在第一个 fatal error 后只暴露单点错误；如果只需要 parser 原始诊断，可以传入 `{ keywordSpelling: false }`
 
 当前内核覆盖已暴露 dialect 的 parser 级语法诊断，不连接数据库，不做表结构存在性、字段类型、权限、执行计划等数据库语义检查
 
@@ -165,7 +165,7 @@ const fieldHighlight = createFieldHighlightExtension({ fields: ['user_id'] });
 | `formatOptions` | `object` | Keyword case and tab width |
 | `highlight` | `object` | Custom keyword and field highlight config |
 | `lint` | `boolean` | Enable or disable SQL diagnostics |
-| `lintOptions` | `object` | Optional lint enhancements, such as keyword spelling diagnostics |
+| `lintOptions` | `object` | Optional lint rule controls, such as disabling keyword spelling diagnostics |
 | `className` | `string` | Custom class on the root element |
 | `ariaLabel` | `string` | Accessible label for the editor surface |
 | `formatIcon` | `ReactNode` | Optional icon shown before the format button label |
@@ -180,7 +180,7 @@ v1 包含：
 - `mysql` / `postgresql` / `hive` / `spark` / `trino` / `generic` 方言切换
 - 格式化
 - 基于 **dt-sql-parser** / **ANTLR4** parser 的结构化语法检查
-- 可选关键字拼写增强诊断
+- 默认关键字拼写增强诊断
 - 关键字高亮
 - 字段标记
 - 浅色 / 深色主题

@@ -4,7 +4,7 @@ import { antlrSyntaxRule } from './rules/antlrSyntaxRule';
 import { keywordSpellingRule } from './keywordSpelling';
 import type { SqlLintIssue, SqlLintRule } from './sqlLintTypes';
 
-const DEFAULT_LINT_RULES: readonly SqlLintRule[] = [antlrSyntaxRule];
+const DEFAULT_LINT_RULES: readonly SqlLintRule[] = [keywordSpellingRule, antlrSyntaxRule];
 
 const RULE_PRIORITY: Record<string, number> = {
   'keyword-spelling': 0,
@@ -45,8 +45,8 @@ function resolveLintRules(options: LintSqlOptions): readonly SqlLintRule[] {
     return options.rules;
   }
 
-  if (options.keywordSpelling) {
-    return [keywordSpellingRule, antlrSyntaxRule];
+  if (options.keywordSpelling === false) {
+    return [antlrSyntaxRule];
   }
 
   return DEFAULT_LINT_RULES;
